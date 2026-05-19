@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buana Tour & Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0f1a;
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .logo-wrap {
+      width: 120px;
+      margin-bottom: 2.5rem;
+    }
+    .logo-wrap svg { width: 100%; height: auto; }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: 0.15em;
+      color: #C9952A;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .subtitle {
+      color: #8899aa;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 3rem;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .cards {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      border: 2px solid #2a3a50;
+      border-radius: 12px;
+      padding: 2.5rem 3rem;
+      width: 260px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.2s, background 0.25s;
+      background: #0f1e30;
+      cursor: pointer;
+    }
+    .card:hover {
+      background: #162438;
+      transform: translateY(-4px);
+    }
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: #8899aa;
+      letter-spacing: 0.05em;
+    }
+    .heritage-card:hover { border-color: #E8823A; }
+    .pes-card:hover { border-color: #4AABB8; }
+    .site-footer {
+      margin-top: 4rem;
+      color: #3a4a5a;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrap">
+    <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+      <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+      <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+      <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+      <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+      <path d="M5 158 Q25 148 45 155 Q65 162 80 152 L85 156 Q68 168 45 162 Q25 156 5 166 Z" fill="white" opacity="0.5"/>
+      <path id="arc1" d="M42,80 A60,60 0 0,1 158,80" fill="none"/>
+      <text font-family="'Cinzel',serif" font-size="13" fill="#1E3A5F" letter-spacing="3" font-weight="700"><textPath href="#arc1" startOffset="8%">TOUR &amp; TRAVEL</textPath></text>
+      <text x="100" y="218" text-anchor="middle" font-family="'Cinzel',serif" font-size="26" fill="#2D7D8E" font-weight="700" letter-spacing="6">BUANA</text>
+    </svg>
+  </div>
+
+  <h1>Buana Tour &amp; Travel</h1>
+  <p class="subtitle">Choose your experience</p>
+
+  <div class="cards">
+    <a href="./heritage/" class="card heritage-card">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Heritage Version</div>
+      <div class="card-desc">Explore East Java's culture, volcanoes &amp; local traditions</div>
+    </a>
+    <a href="./pes/" class="card pes-card">
+      <div class="card-icon">⚽</div>
+      <div class="card-title">PES Edition</div>
+      <div class="card-desc">For football fans making the pilgrimage to Banyuwangi</div>
+    </a>
+  </div>
+
+  <div class="site-footer">© 2025 Buana Tour &amp; Travel · East Java, Indonesia</div>
+</body>
+</html>

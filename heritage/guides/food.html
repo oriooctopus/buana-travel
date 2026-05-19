@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Local Food in Banyuwangi — Buana Tour & Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--orange:#E8823A;--navy:#1E3A5F;--teal:#2D7D8E;--teal-light:#4AABB8;--cream:#FDF6ED;--gold:#C9952A;--dark:#0F1E30;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:#333;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--dark);border-bottom:2px solid var(--gold);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .nav-left{display:flex;align-items:center;gap:24px;}
+    .nav-back{color:var(--gold);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.08em;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+    .nav-back:hover{color:var(--orange);}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo svg{width:40px;height:46px;}
+    .nav-brand-text{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:700;color:var(--cream);letter-spacing:0.08em;line-height:1.2;}
+    .nav-brand-text small{display:block;font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--gold);letter-spacing:0.15em;font-weight:400;}
+    .nav-cta{background:var(--orange);color:white;padding:10px 20px;border-radius:4px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:background 0.2s;}
+    .nav-cta:hover{background:#d4722e;}
+    .article-hero{margin-top:68px;height:400px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;}
+    .article-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,30,48,0.3) 0%,rgba(15,30,48,0.85) 100%);}
+    .hero-text{position:relative;z-index:1;padding:40px;max-width:900px;}
+    .hero-tag{display:inline-block;background:rgba(201,149,42,0.2);border:1px solid var(--gold);color:var(--gold);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:14px;font-weight:600;}
+    .hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:white;line-height:1.2;}
+    .article-wrap{max-width:800px;margin:0 auto;padding:60px 24px 80px;}
+    .article-wrap h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid rgba(201,149,42,0.25);}
+    .article-wrap p{font-size:1rem;line-height:1.8;color:#444;margin-bottom:18px;}
+    .dish-card{background:white;border:1px solid rgba(201,149,42,0.2);border-radius:8px;padding:24px;margin:16px 0;display:flex;gap:18px;align-items:flex-start;}
+    .dish-emoji{font-size:2.5rem;flex-shrink:0;line-height:1;}
+    .dish-info h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+    .dish-tag{display:inline-block;background:rgba(201,149,42,0.12);border:1px solid rgba(201,149,42,0.3);color:var(--gold);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:8px;font-weight:600;}
+    .dish-info p{font-size:0.9rem;line-height:1.7;color:#555;margin:0;}
+    .info-box{background:rgba(30,58,95,0.06);border:1px solid rgba(30,58,95,0.15);border-left:4px solid var(--navy);padding:20px 22px;border-radius:4px;margin:24px 0;}
+    .info-box p{margin:0;color:#333;}
+    .tip-box{background:rgba(232,130,58,0.07);border:1px solid rgba(232,130,58,0.2);border-left:4px solid var(--orange);padding:20px 22px;border-radius:4px;margin:24px 0;}
+    .tip-box p{margin:0;color:#444;}
+    .cta-box{background:var(--dark);border-radius:8px;padding:40px;text-align:center;margin-top:48px;}
+    .cta-box h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:white;margin-bottom:12px;}
+    .cta-box p{color:rgba(253,246,237,0.7);margin-bottom:24px;line-height:1.7;}
+    .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;padding:14px 28px;text-decoration:none;font-weight:600;border-radius:4px;transition:all 0.2s;}
+    .wa-btn:hover{background:#1DBE5A;transform:translateY(-2px);}
+    .wa-btn svg{width:20px;height:20px;}
+    .site-footer{background:var(--dark);border-top:2px solid var(--gold);padding:40px;text-align:center;}
+    .footer-links{display:flex;justify-content:center;gap:28px;margin-bottom:16px;flex-wrap:wrap;}
+    .footer-links a{color:rgba(253,246,237,0.55);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--gold);}
+    .footer-copy{color:rgba(253,246,237,0.3);font-size:0.78rem;}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;}
+    .wa-float a{display:flex;align-items:center;gap:8px;background:#25D366;color:white;text-decoration:none;padding:12px 18px;border-radius:50px;font-weight:600;font-size:0.88rem;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:all 0.3s;}
+    .wa-float a:hover{background:#1DBE5A;transform:translateY(-3px);}
+    .wa-float svg{width:18px;height:18px;}
+    .wa-pulse{position:absolute;top:-4px;right:-4px;width:12px;height:12px;background:var(--orange);border-radius:50%;animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <a href="../index.html" class="nav-back">← Back</a>
+    <a href="../index.html" class="nav-logo">
+      <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+        <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+        <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+        <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+        <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+        <path id="arc-g6" d="M42,80 A60,60 0 0,1 158,80" fill="none"/>
+        <text font-family="'Cinzel',serif" font-size="13" fill="#1E3A5F" letter-spacing="3" font-weight="700"><textPath href="#arc-g6" startOffset="8%">TOUR &amp; TRAVEL</textPath></text>
+        <text x="100" y="218" text-anchor="middle" font-family="'Cinzel',serif" font-size="26" fill="#2D7D8E" font-weight="700" letter-spacing="6">BUANA</text>
+      </svg>
+      <div class="nav-brand-text">Buana Tour &amp; Travel<small>Banyuwangi · East Java</small></div>
+    </a>
+  </div>
+  <a href="https://wa.me/6283894102893" target="_blank" class="nav-cta">Book a Tour</a>
+</nav>
+
+<div class="article-hero" style="background-image:url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1400&q=80');">
+  <div class="hero-text">
+    <div class="hero-tag">Culture &amp; Food</div>
+    <h1>Best Local Food in Banyuwangi:<br>A Guide by a Local</h1>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <p>Banyuwangi has a distinct culinary identity that sets it apart from the rest of Java. The Osing people — the indigenous inhabitants of this region — developed their own cuisine over centuries, and you'll find flavours here that don't exist anywhere else in Indonesia. This is what Buana has grown up eating.</p>
+
+  <div class="tip-box">
+    <p><strong>Spice warning:</strong> Banyuwangi food is genuinely, seriously spicy — often more so than other parts of Java. If you prefer milder food, say <em>"kurang pedas"</em> (less spicy) when ordering. Buana can help you order and translate.</p>
+  </div>
+
+  <h2>Must-Try Dishes</h2>
+
+  <div class="dish-card">
+    <div class="dish-emoji">🍚</div>
+    <div class="dish-info">
+      <div class="dish-tag">Signature Dish</div>
+      <h3>Sego Tempong</h3>
+      <p>The definitive Banyuwangi dish. A plate of steamed rice with an assortment of mixed vegetables, tofu, tempeh, and a side of <em>sambal tempong</em> — a fiercely spicy chilli paste that is the soul of this dish. "Tempong" refers to the sensation of being slapped — that's how spicy it is. Every local eats this. It's the first thing Buana recommends to any visitor. Eaten hot at a night market warung, it's one of the great simple food experiences in East Java.</p>
+    </div>
+  </div>
+
+  <div class="dish-card">
+    <div class="dish-emoji">🐔</div>
+    <div class="dish-info">
+      <div class="dish-tag">Sacred Osing Dish</div>
+      <h3>Pecel Pitik</h3>
+      <p>A sacred dish in Osing culture, traditionally prepared for ceremonies and ritual occasions. Shredded or roasted chicken mixed with freshly grated coconut, herbs, and spices — the combination creates a rich, fragrant flavour unlike anything else. Originally reserved for special events, it's now available at certain local restaurants, especially around the Kemiren village area. Ask Buana where to find a genuine version.</p>
+    </div>
+  </div>
+
+  <div class="dish-card">
+    <div class="dish-emoji">🍜</div>
+    <div class="dish-info">
+      <div class="dish-tag">Uniquely Banyuwangi</div>
+      <h3>Rujak Soto</h3>
+      <p>This one sounds unusual — and it is. <em>Rujak</em> is a traditional Indonesian salad of fresh and unripe fruit dressed with a spicy, tangy sauce. <em>Soto</em> is a clear beef bone broth soup. Rujak Soto is what happens when you pour the hot soto broth directly over a plate of rujak. The sour fruit, spicy dressing, and rich savoury broth combine into something that genuinely works — and that you won't find outside Banyuwangi. Order it once. You'll order it again.</p>
+    </div>
+  </div>
+
+  <div class="dish-card">
+    <div class="dish-emoji">🐝</div>
+    <div class="dish-info">
+      <div class="dish-tag">Adventurous</div>
+      <h3>Botok Tawon</h3>
+      <p>Not for the faint-hearted. <em>Tawon</em> means bee — this dish is made with steamed bee larvae, mixed with freshly grated coconut, herbs, and spices, then wrapped in banana leaf and steamed. The texture is soft and the flavour is rich and surprisingly savoury. A genuine local delicacy eaten by Osing families for generations. Buana can find it for you if you're curious.</p>
+    </div>
+  </div>
+
+  <div class="dish-card">
+    <div class="dish-emoji">🌅</div>
+    <div class="dish-info">
+      <div class="dish-tag">Breakfast</div>
+      <h3>Nasi Cawuk</h3>
+      <p>A light, gentle morning dish eaten by Banyuwangi locals for breakfast. Steamed rice served with freshly grated coconut, young corn, and a mild broth. The simplicity is the point — it's soft, slightly sweet, and the perfect morning meal before an Ijen or Bromo hike. Found at pasar pagi (morning markets) from around 5:30am. Locals eat it standing up or squatting on plastic stools. Join them.</p>
+    </div>
+  </div>
+
+  <h2>Where to Eat</h2>
+  <p>The best Banyuwangi food is found in the most unassuming places. Some guidance:</p>
+
+  <div class="info-box">
+    <p><strong>Night market near Taman Sri Tanjung</strong> — the heart of Banyuwangi's street food scene. Dozens of warungs set up in the early evening serving sego tempong, grilled fish, martabak, and various local dishes. The sambal at most stalls is homemade and serious. Go between 6pm and 9pm.</p>
+  </div>
+
+  <div class="info-box">
+    <p><strong>Morning markets (pasar pagi)</strong> — the best place for nasi cawuk and other breakfast dishes. Markets begin around 5am and wind down by 8am. The Banyuwangi main morning market (Pasar Banyuwangi) is the largest.</p>
+  </div>
+
+  <p>For everything else — the unlisted local places, the warung that's been run by the same family for 30 years, the spot that only Banyuwangi people know about — <strong>ask Buana</strong>. He has opinions about food and he'll take you somewhere that isn't in any guidebook.</p>
+
+  <div class="cta-box">
+    <h3>Want a Local Food Tour?</h3>
+    <p>Buana knows exactly where to go for authentic Banyuwangi food — the warungs, the markets, the spots no tourist finds alone. He can guide you through ordering, explain every dish, and make sure you eat like a local.</p>
+    <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20love%20a%20local%20food%20tour%20of%20Banyuwangi!" target="_blank" class="wa-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book a Food Tour with Buana
+    </a>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="../index.html">← Heritage Home</a>
+    <a href="ijen.html">Ijen Guide</a>
+    <a href="bromo.html">Bromo Guide</a>
+    <a href="bali.html">Banyuwangi to Bali</a>
+    <a href="itinerary.html">3-Day Itinerary</a>
+    <a href="packing.html">Packing List</a>
+    <a href="https://wa.me/6283894102893" target="_blank">Book a Tour</a>
+  </div>
+  <div class="footer-copy">© 2025 Buana Tour &amp; Travel · Banyuwangi, East Java, Indonesia</div>
+</footer>
+
+<div class="wa-float">
+  <div class="wa-pulse"></div>
+  <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27m%20interested%20in%20booking%20a%20tour!" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Book a Tour
+  </a>
+</div>
+</body>
+</html>

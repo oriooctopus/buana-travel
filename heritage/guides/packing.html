@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ijen & Bromo Packing List — Buana Tour & Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--orange:#E8823A;--navy:#1E3A5F;--teal:#2D7D8E;--teal-light:#4AABB8;--cream:#FDF6ED;--gold:#C9952A;--dark:#0F1E30;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:#333;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--dark);border-bottom:2px solid var(--gold);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .nav-left{display:flex;align-items:center;gap:24px;}
+    .nav-back{color:var(--gold);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.08em;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+    .nav-back:hover{color:var(--orange);}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo svg{width:40px;height:46px;}
+    .nav-brand-text{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:700;color:var(--cream);letter-spacing:0.08em;line-height:1.2;}
+    .nav-brand-text small{display:block;font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--gold);letter-spacing:0.15em;font-weight:400;}
+    .nav-cta{background:var(--orange);color:white;padding:10px 20px;border-radius:4px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:background 0.2s;}
+    .nav-cta:hover{background:#d4722e;}
+    .article-hero{margin-top:68px;height:400px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;}
+    .article-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,30,48,0.3) 0%,rgba(15,30,48,0.85) 100%);}
+    .hero-text{position:relative;z-index:1;padding:40px;max-width:900px;}
+    .hero-tag{display:inline-block;background:rgba(201,149,42,0.2);border:1px solid var(--gold);color:var(--gold);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:14px;font-weight:600;}
+    .hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:white;line-height:1.2;}
+    .article-wrap{max-width:800px;margin:0 auto;padding:60px 24px 80px;}
+    .article-wrap h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid rgba(201,149,42,0.25);}
+    .article-wrap p{font-size:1rem;line-height:1.8;color:#444;margin-bottom:18px;}
+    .article-wrap ul{margin:12px 0 20px 0;list-style:none;}
+    .article-wrap ul li{padding:10px 0 10px 22px;position:relative;font-size:0.95rem;line-height:1.7;color:#444;border-bottom:1px solid rgba(201,149,42,0.12);}
+    .article-wrap ul li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-size:0.9rem;top:10px;font-weight:700;}
+    .article-wrap ul li strong{color:var(--navy);}
+    .warn-box{background:rgba(232,130,58,0.07);border:1px solid rgba(232,130,58,0.25);border-left:4px solid var(--orange);padding:20px 22px;border-radius:4px;margin:24px 0;}
+    .warn-box p{margin:0;color:#444;}
+    .info-box{background:rgba(30,58,95,0.06);border:1px solid rgba(30,58,95,0.15);border-left:4px solid var(--navy);padding:20px 22px;border-radius:4px;margin:24px 0;}
+    .info-box p{margin:0;color:#333;}
+    .cta-box{background:var(--dark);border-radius:8px;padding:40px;text-align:center;margin-top:48px;}
+    .cta-box h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:white;margin-bottom:12px;}
+    .cta-box p{color:rgba(253,246,237,0.7);margin-bottom:24px;line-height:1.7;}
+    .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;padding:14px 28px;text-decoration:none;font-weight:600;border-radius:4px;transition:all 0.2s;}
+    .wa-btn:hover{background:#1DBE5A;transform:translateY(-2px);}
+    .wa-btn svg{width:20px;height:20px;}
+    .site-footer{background:var(--dark);border-top:2px solid var(--gold);padding:40px;text-align:center;}
+    .footer-links{display:flex;justify-content:center;gap:28px;margin-bottom:16px;flex-wrap:wrap;}
+    .footer-links a{color:rgba(253,246,237,0.55);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--gold);}
+    .footer-copy{color:rgba(253,246,237,0.3);font-size:0.78rem;}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;}
+    .wa-float a{display:flex;align-items:center;gap:8px;background:#25D366;color:white;text-decoration:none;padding:12px 18px;border-radius:50px;font-weight:600;font-size:0.88rem;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:all 0.3s;}
+    .wa-float a:hover{background:#1DBE5A;transform:translateY(-3px);}
+    .wa-float svg{width:18px;height:18px;}
+    .wa-pulse{position:absolute;top:-4px;right:-4px;width:12px;height:12px;background:var(--orange);border-radius:50%;animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <a href="../index.html" class="nav-back">← Back</a>
+    <a href="../index.html" class="nav-logo">
+      <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+        <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+        <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+        <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+        <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+        <path id="arc-g5" d="M42,80 A60,60 0 0,1 158,80" fill="none"/>
+        <text font-family="'Cinzel',serif" font-size="13" fill="#1E3A5F" letter-spacing="3" font-weight="700"><textPath href="#arc-g5" startOffset="8%">TOUR &amp; TRAVEL</textPath></text>
+        <text x="100" y="218" text-anchor="middle" font-family="'Cinzel',serif" font-size="26" fill="#2D7D8E" font-weight="700" letter-spacing="6">BUANA</text>
+      </svg>
+      <div class="nav-brand-text">Buana Tour &amp; Travel<small>Banyuwangi · East Java</small></div>
+    </a>
+  </div>
+  <a href="https://wa.me/6283894102893" target="_blank" class="nav-cta">Book a Tour</a>
+</nav>
+
+<div class="article-hero" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80');">
+  <div class="hero-text">
+    <div class="hero-tag">Preparation Guide</div>
+    <h1>What to Pack for Ijen &amp; Bromo:<br>Honest Packing List</h1>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <p>This is a packing list from someone who has done these hikes hundreds of times — not a tourist shop trying to upsell you gear you don't need. Bring the right things, leave the rest behind. You're hiking in the dark at altitude: <strong>every extra kilo matters</strong>.</p>
+
+  <div class="warn-box">
+    <p><strong>Most common mistake:</strong> people arrive with too little warm clothing, assuming East Java is always tropical. At 2,000–2,400m before dawn, it can be 5–10°C and very windy. You will be cold without proper layers.</p>
+  </div>
+
+  <h2>Clothing</h2>
+  <ul>
+    <li><strong>Warm jacket or fleece</strong> — essential. Temperatures at the Ijen crater rim and Bromo viewpoint can drop to 5–10°C in the pre-dawn dark, even in dry season</li>
+    <li><strong>Thermal base layer</strong> — if you run cold at all, bring one. It packs small and you'll be glad you have it</li>
+    <li><strong>Long trousers</strong> — not shorts. Cold + volcanic ash + potential contact with sulphur makes long trousers the right call on both hikes</li>
+    <li><strong>Light rain jacket or windproof layer</strong> — doubles as wind protection at the crater rim</li>
+    <li><strong>Sturdy closed-toe shoes</strong> — trail runners or hiking boots. Sandals and flip-flops are dangerous on the rocky, uneven Ijen path and the descent into the crater</li>
+    <li><strong>Thick socks</strong> — your feet will thank you on the rocky trail</li>
+    <li><strong>Gloves</strong> — optional but appreciated by many people at Ijen before dawn</li>
+  </ul>
+
+  <h2>Essential Gear</h2>
+  <ul>
+    <li><strong>Gas mask (N95 or P100)</strong> — strongly recommended for Ijen. The sulphur fumes near the crater are intense and breathing them without protection is genuinely harmful. Rentable at the entrance gate for a small fee, but buying in advance (N95s are cheap) means a better fit and peace of mind. Not needed for Bromo.</li>
+    <li><strong>Headlamp</strong> — with fresh batteries. The entire Ijen hike is in darkness. Your phone torch is not adequate. A proper headlamp keeps your hands free.</li>
+    <li><strong>Trekking poles</strong> — optional, but helpful for the descent into the Ijen crater, which is steep and slippery</li>
+    <li><strong>Small backpack</strong> — carry water, snacks, camera, and spare layers. Nothing bigger than a 20L daypack is needed or useful</li>
+  </ul>
+
+  <h2>Health &amp; Safety</h2>
+  <ul>
+    <li><strong>Water</strong> — minimum 1.5 litres per person per hike. No water available on the trail. Dehydration at altitude makes everything harder.</li>
+    <li><strong>High-energy snacks</strong> — chocolate, nuts, energy bars. You're hiking at 3am. Food makes a difference.</li>
+    <li><strong>Altitude sickness tablets</strong> — if you're prone to altitude sickness, consider Diamox. Consult your doctor before the trip. Most people have no issues at 2,400m, but it's worth knowing.</li>
+    <li><strong>Basic first aid</strong> — plasters, blister pads. New shoes or heavy socks on rocky terrain = blisters for some people.</li>
+    <li><strong>Sun protection</strong> — after sunrise, the crater area has strong UV. Hat and sunscreen for the walk back.</li>
+  </ul>
+
+  <h2>Photography</h2>
+  <ul>
+    <li><strong>Camera for blue flames</strong> — phone cameras struggle in low light. A mirrorless or DSLR with a fast lens (f/1.8 or faster) and manual ISO control will capture the blue flames far better. A small tripod is invaluable.</li>
+    <li><strong>Extra batteries</strong> — cold kills batteries fast. Keep spares in a warm pocket.</li>
+    <li><strong>Rain cover</strong> — the crater is misty. Protect your camera gear.</li>
+  </ul>
+
+  <h2>What NOT to Bring</h2>
+  <p>You're hiking in darkness at altitude. Every extra kilo is a burden. Leave at the hotel:</p>
+  <ul>
+    <li>Large camera backpacks — use a small, light bag instead</li>
+    <li>Full-size tripods — a small gorilla pod or table tripod is enough</li>
+    <li>Valuable jewelry or items you can't afford to lose in the dark</li>
+    <li>Overly large water bottles — 1.5L is enough; weight matters</li>
+  </ul>
+
+  <div class="info-box">
+    <p><strong>Gas masks at Ijen entrance:</strong> rentable for around IDR 50,000–75,000. Quality varies. If you're sensitive to fumes or doing the crater descent, buying your own N95 or P100 mask in advance gives a much better seal and experience. Available cheaply in any Indonesian pharmacy or hardware store.</p>
+  </div>
+
+  <div class="cta-box">
+    <h3>Questions About What to Bring?</h3>
+    <p>Every trip is slightly different. Ask Buana directly about what you'll need for your specific dates, fitness level, and plans.</p>
+    <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%20have%20some%20questions%20about%20what%20to%20pack%20for%20my%20trip!" target="_blank" class="wa-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Ask Buana on WhatsApp
+    </a>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="../index.html">← Heritage Home</a>
+    <a href="ijen.html">Ijen Guide</a>
+    <a href="bromo.html">Bromo Guide</a>
+    <a href="bali.html">Banyuwangi to Bali</a>
+    <a href="itinerary.html">3-Day Itinerary</a>
+    <a href="food.html">Local Food</a>
+    <a href="https://wa.me/6283894102893" target="_blank">Book a Tour</a>
+  </div>
+  <div class="footer-copy">© 2025 Buana Tour &amp; Travel · Banyuwangi, East Java, Indonesia</div>
+</footer>
+
+<div class="wa-float">
+  <div class="wa-pulse"></div>
+  <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27m%20interested%20in%20booking%20a%20tour!" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Book a Tour
+  </a>
+</div>
+</body>
+</html>

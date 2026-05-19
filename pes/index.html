@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buana Tour & Travel — Ijen, Bromo & Banyuwangi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #00A8E8;
+      --blue-dark: #0077B6;
+      --green: #00E5A0;
+      --green-dark: #00B37A;
+      --pitch: #1a5c2a;
+      --gold: #FFD700;
+      --bg: #07080F;
+      --bg2: #0D0F1C;
+      --bg3: #111422;
+      --card: #0F1220;
+      --border: rgba(0,168,232,0.25);
+      --text: #E8EAF0;
+      --muted: rgba(232,234,240,0.55);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* ── PES DIAGONAL STRIPE UTILITY ── */
+    .pes-stripes {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 18px,
+        rgba(0,168,232,0.04) 18px,
+        rgba(0,168,232,0.04) 36px
+      );
+    }
+
+    /* ── PITCH LINES DIVIDER ── */
+    .pitch-divider {
+      height: 6px;
+      background: linear-gradient(90deg, transparent 0%, var(--green) 20%, var(--blue) 50%, var(--green) 80%, transparent 100%);
+      position: relative;
+    }
+
+    .pitch-divider::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: blur(8px);
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7, 8, 15, 0.96);
+      backdrop-filter: blur(16px);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      border-bottom: 1px solid rgba(0,168,232,0.3);
+    }
+
+    nav::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--green), var(--blue), transparent);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo svg { width: 44px; height: 44px; }
+
+    .nav-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    .nav-brand span {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--blue);
+      letter-spacing: 0.2em;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: white !important;
+      padding: 8px 18px !important;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: var(--green) !important; color: var(--bg) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(7,8,15,0.92) 0%, rgba(0,30,60,0.78) 50%, rgba(0,20,40,0.88) 100%),
+        url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1600&q=80') center/cover no-repeat;
+    }
+
+    /* Stadium spotlight effect */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 30%;
+      width: 600px;
+      height: 800px;
+      background: radial-gradient(ellipse, rgba(0,168,232,0.08) 0%, transparent 70%);
+      transform: rotate(-20deg);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: 20%;
+      width: 500px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(0,229,160,0.06) 0%, transparent 70%);
+      transform: rotate(15deg);
+    }
+
+    /* PES diagonal stripes overlay */
+    .hero-stripes {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 40px,
+        rgba(0,168,232,0.025) 40px,
+        rgba(0,168,232,0.025) 80px
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 40px;
+    }
+
+    .hero-left {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,168,232,0.12);
+      border: 1px solid rgba(0,168,232,0.4);
+      color: var(--blue);
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      font-weight: 700;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+
+    .hero-badge::before {
+      content: '▶';
+      font-size: 0.6rem;
+      color: var(--green);
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.95;
+      color: white;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 0 60px rgba(0,168,232,0.2);
+    }
+
+    .hero h1 .hl-blue { color: var(--blue); }
+    .hero h1 .hl-green { color: var(--green); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.65;
+      max-width: 440px;
+    }
+
+    .hero-english {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,160,0.1);
+      border-left: 3px solid var(--green);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      margin-bottom: 32px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: white;
+      padding: 14px 28px;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--green);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: white;
+      padding: 13px 28px;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255,255,255,0.25);
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Hero right — logo + stats */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+    }
+
+    .hero-logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,168,232,0.15) 0%, transparent 70%);
+      animation: logoGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .hero-logo-wrap svg {
+      width: 200px;
+      height: 230px;
+      position: relative;
+      filter: drop-shadow(0 0 30px rgba(0,168,232,0.35));
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      width: 100%;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .stat-box:nth-child(2)::before { background: var(--green); }
+    .stat-box:nth-child(3)::before { background: var(--gold); }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-box:nth-child(1) .stat-num { color: var(--blue); }
+    .stat-box:nth-child(2) .stat-num { color: var(--green); }
+    .stat-box:nth-child(3) .stat-num { color: var(--gold); }
+
+    .stat-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 40px; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      font-style: italic;
+      color: white;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .section-title .accent { color: var(--blue); }
+    .section-title .accent-green { color: var(--green); }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── DESTINATIONS ── */
+    .destinations {
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .destinations::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 30px,
+        rgba(0,168,232,0.03) 30px,
+        rgba(0,168,232,0.03) 60px
+      );
+    }
+
+    .dest-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dest-header .section-label {
+      justify-content: center;
+    }
+
+    .dest-header .section-label::before { display: none; }
+
+    .dest-header .section-label::after {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dest-card {
+      background: var(--card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+      border: 1px solid rgba(0,168,232,0.12);
+    }
+
+    .dest-card:hover { transform: translateY(-6px); }
+
+    .dest-card:hover .dest-img { transform: scale(1.05); }
+
+    .dest-img-wrap { overflow: hidden; height: 260px; position: relative; }
+
+    .dest-img {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s;
+    }
+
+    .dest-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(7,8,15,0.95) 100%);
+    }
+
+    .dest-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: var(--blue);
+      color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 14px 5px 10px;
+      font-weight: 700;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0% 100%);
+      z-index: 2;
+    }
+
+    .dest-card:nth-child(2) .dest-tag { background: var(--green); color: var(--bg); }
+    .dest-card:nth-child(3) .dest-tag { background: rgba(255,215,0,0.9); color: var(--bg); }
+
+    .dest-num {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      z-index: 1;
+    }
+
+    .dest-body {
+      padding: 22px 22px 26px;
+      position: relative;
+    }
+
+    .dest-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 22px;
+      width: 40px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .dest-card:nth-child(2) .dest-body::before { background: var(--green); }
+    .dest-card:nth-child(3) .dest-body::before { background: var(--gold); }
+
+    .dest-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      font-style: italic;
+      color: white;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .dest-body p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .dest-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dest-highlights span {
+      background: rgba(0,168,232,0.1);
+      border: 1px solid rgba(0,168,232,0.25);
+      color: var(--blue);
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,168,232,0.05) 0%, transparent 70%);
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-frame {
+      position: relative;
+    }
+
+    .about-img-frame::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: 8px;
+      bottom: 8px;
+      border: 2px solid var(--blue);
+      opacity: 0.4;
+    }
+
+    .about-img-frame::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: -8px;
+      bottom: -8px;
+      border: 2px solid var(--green);
+      opacity: 0.2;
+    }
+
+    .about-photo {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      height: 480px;
+      filter: saturate(0.9) contrast(1.05);
+    }
+
+    /* PES player card style badge */
+    .about-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--blue);
+      color: white;
+      padding: 0;
+      width: 110px;
+      text-align: center;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 85% 100%, 0 100%);
+    }
+
+    .about-badge-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      padding: 14px 0 4px;
+    }
+
+    .about-badge-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.85;
+      padding-bottom: 18px;
+    }
+
+    .about-text .section-label { justify-content: flex-start; }
+    .about-text .section-desc { max-width: 100%; }
+
+    .english-highlight {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: rgba(0,229,160,0.06);
+      border-left: 3px solid var(--green);
+    }
+
+    .english-highlight p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .english-highlight strong { color: var(--green); }
+
+    .about-features {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-feature::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    .about-feature:nth-child(even)::before { background: var(--green); }
+
+    .about-feature-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .about-feature h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .about-feature p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 30px,
+        rgba(0,229,160,0.025) 30px,
+        rgba(0,229,160,0.025) 60px
+      );
+    }
+
+    .reviews-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .reviews-header .section-label {
+      justify-content: center;
+    }
+    .reviews-header .section-label::before { display: none; }
+    .reviews-header .section-label::after {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+      text-shadow: 0 0 10px rgba(255,215,0,0.4);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .review-card {
+      background: var(--card);
+      padding: 36px;
+      border: 1px solid rgba(0,168,232,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .review-card:nth-child(2)::before {
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+
+    /* Big PES-style quote mark */
+    .review-card::after {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10rem;
+      font-weight: 900;
+      color: var(--blue);
+      opacity: 0.07;
+      line-height: 1;
+    }
+
+    .review-text {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* PES player rating card style */
+    .review-avatar {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: white;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      flex-shrink: 0;
+    }
+
+    .review-avatar.usa { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); }
+    .review-avatar.uk { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
+
+    .review-author-info strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .review-author-info span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .review-flag {
+      margin-left: auto;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+    }
+
+    /* ── GUIDES ── */
+    .guides {
+      background: var(--bg);
+    }
+
+    .guides-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .guides-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid rgba(0,168,232,0.1);
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+    }
+
+    .guide-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .guide-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(13,15,28,0.9) 100%);
+    }
+
+    .guide-category {
+      position: absolute;
+      top: 0; left: 0;
+      background: var(--blue);
+      color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 12px 4px 8px;
+      font-weight: 700;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0% 100%);
+      z-index: 2;
+    }
+
+    .guide-body {
+      padding: 20px;
+    }
+
+    .guide-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .guide-body p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .guide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .guide-read-more {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 48px;
+      position: relative;
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0,168,232,0.1);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { background: var(--blue); color: white; }
+
+    .modal-tag {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .modal h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      color: white;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .modal-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 24px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body h3::before {
+      content: '';
+      width: 16px;
+      height: 2px;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .modal-body p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-body ul {
+      margin: 10px 0 14px 0;
+      list-style: none;
+    }
+
+    .modal-body ul li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .modal-body ul li::before {
+      content: '▶';
+      position: absolute;
+      left: 0;
+      font-size: 0.5rem;
+      color: var(--blue);
+      top: 6px;
+    }
+
+    .modal-cta {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: rgba(0,168,232,0.08);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .modal-cta p {
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #020B18 0%, #041A30 50%, #030E1A 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 30px,
+        rgba(0,168,232,0.04) 30px,
+        rgba(0,168,232,0.04) 60px
+      );
+    }
+
+    /* Stadium center circle */
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,168,232,0.1);
+      box-shadow:
+        0 0 0 80px rgba(0,168,232,0.03),
+        0 0 0 160px rgba(0,168,232,0.02);
+    }
+
+    .cta-banner-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      font-style: italic;
+      color: white;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .wa-btn-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: white;
+      padding: 16px 36px;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+      clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+    }
+
+    .wa-btn-inline:hover {
+      background: #1DBE5A;
+      transform: translateY(-2px);
+    }
+
+    .wa-btn-inline svg { width: 22px; height: 22px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #030508;
+      padding: 60px 40px 28px;
+      border-top: 1px solid rgba(0,168,232,0.2);
+    }
+
+    footer::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--green), var(--blue), transparent);
+      margin-bottom: 60px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand svg { width: 48px; height: 56px; }
+
+    .footer-brand-text {
+      font-family: 'Oswald', sans-serif;
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-brand-text small {
+      display: block;
+      color: var(--blue);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      font-weight: 400;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      color: var(--blue);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-col h4::before {
+      content: '';
+      width: 14px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--blue); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+    }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+    }
+
+    .wa-float a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 13px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+
+    .wa-float a:hover {
+      background: #1DBE5A;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.5);
+    }
+
+    .wa-float svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .wa-pulse {
+      position: absolute;
+      top: -4px;
+      right: 10px;
+      width: 12px;
+      height: 12px;
+      background: #ff3333;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+      <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+      <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+      <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+      <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+      <path d="M5 158 Q25 148 45 155 Q65 162 80 152 L85 156 Q68 168 45 162 Q25 156 5 166 Z" fill="white" opacity="0.5"/>
+      <path id="a1" d="M42,80 A60,60 0 0,1 158,80" fill="none"/>
+      <text font-family="'Barlow Condensed',sans-serif" font-size="13" fill="#1E3A5F" letter-spacing="3" font-weight="700"><textPath href="#a1" startOffset="8%">TOUR &amp; TRAVEL</textPath></text>
+      <text x="100" y="218" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="26" fill="#2D7D8E" font-weight="900" letter-spacing="6">BUANA</text>
+    </svg>
+    <div class="nav-brand">
+      Buana Tour & Travel
+      <span>Banyuwangi · East Java</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">Your Guide</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#guides">Travel Guides</a></li>
+    <li><a href="https://wa.me/6283894102893" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripes"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">Banyuwangi · East Java · Indonesia</div>
+      <h1>Discover<br><span class="hl-blue">Wild</span><br><span class="hl-green">Java</span></h1>
+      <p class="hero-sub">Private tours to Ijen Crater, Mount Bromo & beyond — guided with warmth, knowledge, and perfect English.</p>
+      <div class="hero-english">🗣 Fluent English — no language barrier, ever</div>
+      <div class="hero-actions">
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20like%20to%20book%20a%20tour!" target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Your Tour
+        </a>
+        <a href="#destinations" class="btn-secondary">Explore Destinations</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+          <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+          <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+          <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+          <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+          <path d="M5 158 Q25 148 45 155 Q65 162 80 152 L85 156 Q68 168 45 162 Q25 156 5 166 Z" fill="white" opacity="0.5"/>
+          <path id="a2" d="M42,80 A60,60 0 0,1 158,80" fill="none"/>
+          <text font-family="'Barlow Condensed',sans-serif" font-size="13" fill="#1E3A5F" letter-spacing="3" font-weight="700"><textPath href="#a2" startOffset="8%">TOUR &amp; TRAVEL</textPath></text>
+          <text x="100" y="218" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="26" fill="#2D7D8E" font-weight="900" letter-spacing="6">BUANA</text>
+        </svg>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Years Guiding</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">★★★★★</span>
+          <span class="stat-label">Rated</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Destinations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pitch-divider"></div>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="dest-header">
+    <div class="section-label">Where We Go</div>
+    <h2 class="section-title">Three Wonders of <span class="accent">East Java</span></h2>
+    <p class="section-desc">From the electric-blue fire of Ijen to the ethereal sea of clouds at Bromo — these are journeys that change you.</p>
+  </div>
+  <div class="dest-grid">
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1583579218774-5e68f3b00c1a?w=800&q=80');"></div>
+        <div class="dest-tag">Most Popular</div>
+        <div class="dest-num">01</div>
+      </div>
+      <div class="dest-body">
+        <h3>Ijen Crater</h3>
+        <p>Witness one of earth's most surreal phenomena — the blue sulphuric flames of Kawah Ijen, glowing electric in the pre-dawn dark. Then watch sunrise paint the crater lake turquoise.</p>
+        <div class="dest-highlights">
+          <span>Blue Flames</span><span>Sunrise</span><span>2,386m</span><span>Crater Lake</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1571401835393-8c5f35328320?w=800&q=80');"></div>
+        <div class="dest-tag">Iconic</div>
+        <div class="dest-num">02</div>
+      </div>
+      <div class="dest-body">
+        <h3>Mount Bromo</h3>
+        <p>Stand on the rim of an active volcano as a sea of clouds fills the caldera below and the rising sun turns everything amber and gold. A scene from another world.</p>
+        <div class="dest-highlights">
+          <span>Sea of Clouds</span><span>Active Volcano</span><span>Jeep Safari</span><span>Penanjakan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80');"></div>
+        <div class="dest-tag">Base Camp</div>
+        <div class="dest-num">03</div>
+      </div>
+      <div class="dest-body">
+        <h3>Banyuwangi</h3>
+        <p>The gateway to East Java's wonders. A vibrant Osing culture, pristine beaches, traditional dance, and the warmest local hospitality you'll find anywhere in Indonesia.</p>
+        <div class="dest-highlights">
+          <span>Osing Culture</span><span>Local Food</span><span>Beaches</span><span>Festivals</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="pitch-divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <div class="about-img-frame">
+        <img src="photo.png" alt="Buana with tour guests" class="about-photo"
+          onerror="this.style.background='linear-gradient(135deg,#0D0F1C,#111422)'; this.style.display='block'; this.removeAttribute('src');">
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">10+</div>
+        <div class="about-badge-label">Years<br>Guiding</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Your Guide</div>
+      <h2 class="section-title">Meet <span class="accent">Buana</span></h2>
+      <p class="section-desc">Born and raised in Banyuwangi, Buana has spent his life exploring every trail, crater, and hidden corner of East Java. He's not just a guide — he's your local friend who happens to know all the secrets.</p>
+
+      <div class="english-highlight">
+        <p>🗣 <strong>Fluent English speaker</strong> — Buana communicates with ease, warmth, and humor. No awkward language barriers, no missed context. Just genuine conversation about the places you're seeing and the culture behind them.</p>
+      </div>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🏔</div>
+          <div>
+            <h4>Expert Local Knowledge</h4>
+            <p>Born in Banyuwangi, knows every trail and secret viewpoint</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🚗</div>
+          <div>
+            <h4>Private Transport</h4>
+            <p>Comfortable door-to-door service, hotel pickups included</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">📸</div>
+          <div>
+            <h4>Photo Assistance</h4>
+            <p>Best spots and angles for the perfect shot</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🍜</div>
+          <div>
+            <h4>Local Food Insider</h4>
+            <p>Authentic warungs only locals know about</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pitch-divider"></div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="section-label">What Travellers Say</div>
+      <h2 class="section-title">Loved <span class="accent-green">Around</span> the World</h2>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <p class="review-text">Buana is hands-down the best guide I've ever had. He made the Ijen trek feel like an adventure with a best friend — explaining everything about the sulfur miners, the geology, the culture. His English is perfect and his energy is infectious. I was completely exhausted at the summit and laughing the whole way back. Don't go to Ijen without him.</p>
+        <div class="review-author">
+          <div class="review-avatar usa">OU</div>
+          <div class="review-author-info">
+            <strong>Oliver Ullman</strong>
+            <span>New York, USA · Ijen Night Hike</span>
+          </div>
+          <div class="review-flag">🇺🇸</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">I was travelling solo and slightly nervous about doing Ijen and Bromo alone. Buana made everything feel so easy and safe. He's genuinely one of the friendliest, most thoughtful people I've ever met travelling. His English is brilliant — we talked for hours about Indonesian history, politics, food, everything. I left feeling like I'd made a lifelong friend. Absolutely book him.</p>
+        <div class="review-author">
+          <div class="review-avatar uk">ER</div>
+          <div class="review-author-info">
+            <strong>Esme Robinson</strong>
+            <span>London, UK · Ijen & Bromo Combo</span>
+          </div>
+          <div class="review-flag">🇬🇧</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="pitch-divider"></div>
+
+<!-- TRAVEL GUIDES -->
+<section class="guides" id="guides">
+  <div class="guides-inner">
+    <div class="guides-header">
+      <div>
+        <div class="section-label">Free Resources</div>
+        <h2 class="section-title">Travel <span class="accent">Guides</span></h2>
+      </div>
+      <p style="color:var(--muted); max-width:280px; font-size:0.87rem; line-height:1.6; text-align:right;">Tips straight from someone who lives this every day — no fluff, just the real info.</p>
+    </div>
+    <div class="guides-grid">
+
+      <div class="guide-card" onclick="openModal('ijen')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1583579218774-5e68f3b00c1a?w=600&q=80');"><div class="guide-category">Essential Guide</div></div>
+        <div class="guide-body">
+          <h3>How to Visit Kawah Ijen: The Complete Guide</h3>
+          <p>Everything you need to know — from the best time to see blue flames to what gear to bring and how to respect the miners.</p>
+          <div class="guide-meta"><span>⏱ 8 min read</span><a class="guide-read-more" onclick="openModal('ijen')">Read →</a></div>
+        </div>
+      </div>
+
+      <div class="guide-card" onclick="openModal('bromo')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1571401835393-8c5f35328320?w=600&q=80');"><div class="guide-category">Adventure</div></div>
+        <div class="guide-body">
+          <h3>Mount Bromo Sunrise: What to Expect & How to Prepare</h3>
+          <p>The sea of clouds, the jeep rides, the viewpoints — a practical guide to making the most of Bromo.</p>
+          <div class="guide-meta"><span>⏱ 6 min read</span><a class="guide-read-more" onclick="openModal('bromo')">Read →</a></div>
+        </div>
+      </div>
+
+      <div class="guide-card" onclick="openModal('bali')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80');"><div class="guide-category">Transport</div></div>
+        <div class="guide-body">
+          <h3>Getting from Banyuwangi to Bali: All Your Options</h3>
+          <p>Ferry, fast boat, or fly? Full breakdown of every route with costs, times, and honest advice.</p>
+          <div class="guide-meta"><span>⏱ 5 min read</span><a class="guide-read-more" onclick="openModal('bali')">Read →</a></div>
+        </div>
+      </div>
+
+      <div class="guide-card" onclick="openModal('itinerary')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600&q=80');"><div class="guide-category">Itinerary</div></div>
+        <div class="guide-body">
+          <h3>3 Days in East Java: The Perfect Itinerary</h3>
+          <p>Day-by-day plan covering Ijen, Bromo, and Banyuwangi's hidden gems — built from years of guiding.</p>
+          <div class="guide-meta"><span>⏱ 7 min read</span><a class="guide-read-more" onclick="openModal('itinerary')">Read →</a></div>
+        </div>
+      </div>
+
+      <div class="guide-card" onclick="openModal('packing')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80');"><div class="guide-category">Preparation</div></div>
+        <div class="guide-body">
+          <h3>What to Pack for Ijen & Bromo: Honest Packing List</h3>
+          <p>Skip the tourist store upsells. Exactly what you need for crater hikes — no more, no less.</p>
+          <div class="guide-meta"><span>⏱ 4 min read</span><a class="guide-read-more" onclick="openModal('packing')">Read →</a></div>
+        </div>
+      </div>
+
+      <div class="guide-card" onclick="openModal('food')">
+        <div class="guide-img" style="background-image:url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80');"><div class="guide-category">Culture & Food</div></div>
+        <div class="guide-body">
+          <h3>Best Local Food in Banyuwangi: A Guide by a Local</h3>
+          <p>Sego Tempong, Pecel Pitik, rujak soto — the dishes you must try and where locals actually eat.</p>
+          <div class="guide-meta"><span>⏱ 5 min read</span><a class="guide-read-more" onclick="openModal('food')">Read →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="section-label" style="justify-content:center;color:var(--green);">Ready to Go?</div>
+    <h2>Your Adventure Starts<br>With One Message</h2>
+    <p>WhatsApp Buana directly to ask questions, check availability, or build a custom itinerary. He responds fast and in perfect English.</p>
+    <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20like%20to%20plan%20a%20tour!" target="_blank" class="wa-btn-inline">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp — +62 838 9410 2893
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" width="48" height="56">
+            <circle cx="100" cy="80" r="58" fill="#E8823A"/>
+            <path d="M100 58 C90 48 75 50 72 58 C80 56 88 62 100 72 C112 62 120 56 128 58 C125 50 110 48 100 58Z" fill="white"/>
+            <path d="M100 72 L95 85 L100 88 L105 85 Z" fill="white"/>
+            <path d="M15 130 Q40 105 65 125 Q90 145 115 120 Q140 95 165 115 Q185 130 195 125 L195 175 Q175 185 155 170 Q130 155 105 175 Q80 195 55 175 Q30 155 15 165 Z" fill="#1E3A5F"/>
+            <path d="M5 145 Q30 120 60 140 Q90 160 115 138 Q140 116 170 138 Q185 148 200 140 L200 195 Q180 205 160 190 Q135 175 110 195 Q85 215 55 195 Q25 175 5 188 Z" fill="#2D7D8E"/>
+          </svg>
+          <div class="footer-brand-text">
+            Buana Tour & Travel
+            <small>Banyuwangi · East Java · Indonesia</small>
+          </div>
+        </div>
+        <p class="footer-desc">Your local guide to the wonders of East Java. Private tours to Ijen, Bromo, and beyond — led with warmth, expertise, and fluent English.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tours</h4>
+        <ul>
+          <li><a href="#destinations">Ijen Crater Night Tour</a></li>
+          <li><a href="#destinations">Mount Bromo Sunrise</a></li>
+          <li><a href="#destinations">Banyuwangi City Tour</a></li>
+          <li><a href="#destinations">Ijen + Bromo Combo</a></li>
+          <li><a href="#destinations">Custom Private Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/6283894102893" target="_blank">📱 WhatsApp: +62 838 9410 2893</a></li>
+          <li><a href="#guides">📚 Free Travel Guides</a></li>
+          <li><a href="#reviews">⭐ Traveller Reviews</a></li>
+          <li><a href="#about">👋 About Your Guide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Buana Tour & Travel · Banyuwangi, East Java, Indonesia</span>
+      <span style="color:var(--blue);">BUANA TOUR & TRAVEL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <div class="wa-pulse"></div>
+  <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27m%20interested%20in%20booking%20a%20tour!" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Book a Tour
+  </a>
+</div>
+
+<!-- MODALS (same content, restyled) -->
+<div class="modal-overlay" id="modal-ijen" onclick="if(event.target===this)closeModal('ijen')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ijen')">✕</button>
+    <div class="modal-tag">Essential Guide</div>
+    <h2>How to Visit Kawah Ijen</h2>
+    <div class="modal-body">
+      <h3>What is Kawah Ijen?</h3>
+      <p>Kawah Ijen is an active stratovolcano in Banyuwangi, East Java. It's home to the world's largest acidic crater lake and one of only two places on earth where you can see electric-blue sulphuric flames at night. The crater sits at 2,386 metres.</p>
+      <h3>Best Time to Visit</h3>
+      <p>To see the famous <strong style="color:var(--blue)">blue flames</strong>, arrive at the crater rim between 2am and 4am — before sunrise. The flames are only visible in darkness.</p>
+      <ul>
+        <li><strong>Peak season (dry):</strong> April to October — clearest skies</li>
+        <li><strong>Wet season:</strong> November to March — heavier rain, still doable</li>
+        <li><strong>Start hiking:</strong> Leave the trailhead at midnight to 1am</li>
+      </ul>
+      <h3>The Hike</h3>
+      <p>About 3km each way, takes 1.5–2 hours to the crater rim. The descent into the crater is steep and slippery. Difficulty: moderate — most fit travellers manage it fine.</p>
+      <h3>What to Bring</h3>
+      <ul>
+        <li>Gas mask — strongly recommended (rentable at entrance)</li>
+        <li>Warm layers — cold at altitude even in East Java</li>
+        <li>Sturdy closed-toe shoes</li>
+        <li>Headlamp, water, and snacks</li>
+      </ul>
+      <div class="modal-cta">
+        <p>Want a guided Ijen night hike with transport, gas mask, and expert English commentary?</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20like%20to%20book%20the%20Ijen%20night%20hike!" target="_blank" class="btn-primary">Message Buana on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-bromo" onclick="if(event.target===this)closeModal('bromo')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bromo')">✕</button>
+    <div class="modal-tag">Adventure</div>
+    <h2>Mount Bromo Sunrise Guide</h2>
+    <div class="modal-body">
+      <h3>Why Bromo?</h3>
+      <p>Mount Bromo is arguably Indonesia's most iconic view. The sight of its smoking caldera rising from a sea of clouds, with the Tengger Massif as a backdrop and the sky turning gold at dawn, is one of the great natural spectacles on earth.</p>
+      <h3>Best Sunrise Viewpoint</h3>
+      <p><strong style="color:var(--blue)">Penanjakan 1</strong> — leave your hotel by 3–3:30am and reach the viewpoint by 4:30–5am. Sunrise is between 5:15 and 5:45am. From here you'll see the crater, the sand sea, and on clear days, Mount Semeru.</p>
+      <h3>The Jeep Experience</h3>
+      <p>4WD jeeps take you across the Sea of Sand — a lunar landscape of volcanic ash — to the base of Bromo's crater. From there, 253 steps lead to the smoking crater rim.</p>
+      <h3>Practical Tips</h3>
+      <ul>
+        <li>Arrive at Penanjakan early — crowds build fast after 5am</li>
+        <li>Bring very warm clothes — cold at 2,329m in the pre-dawn dark</li>
+        <li>Horse rides available from the sand sea to crater base</li>
+        <li>Best months: April–October for clearest skies</li>
+      </ul>
+      <div class="modal-cta">
+        <p>Book a private Bromo sunrise tour with pickup from your hotel.</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20like%20to%20book%20the%20Bromo%20sunrise%20tour!" target="_blank" class="btn-primary">Message Buana on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-bali" onclick="if(event.target===this)closeModal('bali')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bali')">✕</button>
+    <div class="modal-tag">Transport</div>
+    <h2>Getting from Banyuwangi to Bali</h2>
+    <div class="modal-body">
+      <h3>Option 1: Ferry</h3>
+      <p>The Ketapang–Gilimanuk ferry runs 24/7, every 30 minutes. Crossing takes ~45 minutes. How locals travel — most popular for budget travellers.</p>
+      <ul><li>Cost: ~IDR 10,000–15,000 per person (walk-on)</li><li>Port: Ketapang Port, ~8km north of Banyuwangi city</li></ul>
+      <h3>Option 2: Fast Boat</h3>
+      <p>From Boom Marina directly to Amed, Padangbai, or Sanur — skipping the long bus journey across Bali.</p>
+      <ul><li>Cost: IDR 350,000–600,000 depending on destination</li><li>Duration: 2–4 hours</li></ul>
+      <h3>Option 3: Fly</h3>
+      <p>Banyuwangi Airport (BWX) has direct flights to Denpasar (DPS) on certain days.</p>
+      <ul><li>Duration: ~45 minutes</li><li>Airlines: Wings Air, Garuda Indonesia (seasonal)</li></ul>
+      <h3>Buana's Recommendation</h3>
+      <p>For most travellers: <strong style="color:var(--green)">ferry + minibus</strong> is the easiest and most authentic option. Allow 4–5 hours total travel time from Banyuwangi to Ubud or Seminyak.</p>
+      <div class="modal-cta">
+        <p>Need transport from your hotel to the ferry or airport?</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20can%20you%20help%20with%20transport%20to%20Bali?" target="_blank" class="btn-primary">Ask Buana on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-itinerary" onclick="if(event.target===this)closeModal('itinerary')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('itinerary')">✕</button>
+    <div class="modal-tag">Itinerary</div>
+    <h2>3 Days in East Java</h2>
+    <div class="modal-body">
+      <h3>Day 1 — Arrive & Explore Banyuwangi</h3>
+      <p>Arrive and settle in. Afternoon: explore the old town and Blambangan cultural centre. Evening: local warung — sego tempong or rujak soto.</p>
+      <h3>Day 2 — Kawah Ijen (Night)</h3>
+      <p>Rest during the day. Depart midnight for the Ijen trailhead. Blue flames, then sunrise over the crater lake. Back by 9–10am. Sleep and recover.</p>
+      <h3>Day 3 — Mount Bromo Sunrise</h3>
+      <p>Depart 2–3am for Mount Bromo (3.5h drive). Penanjakan viewpoint at sunrise. Sea of Sand by jeep. Bromo crater rim. Return to Banyuwangi or continue to Malang.</p>
+      <h3>Optional Additions</h3>
+      <ul>
+        <li>Baluran National Park — "Africa of Java" savannah</li>
+        <li>Pulau Merah Beach — red sand beach, great for surfing</li>
+        <li>Osing traditional dance in Kemiren village</li>
+      </ul>
+      <div class="modal-cta">
+        <p>Let Buana build a custom itinerary around your exact dates.</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20like%20help%20planning%20my%20East%20Java%20itinerary!" target="_blank" class="btn-primary">Plan With Buana</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-packing" onclick="if(event.target===this)closeModal('packing')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('packing')">✕</button>
+    <div class="modal-tag">Preparation</div>
+    <h2>Ijen & Bromo Packing List</h2>
+    <div class="modal-body">
+      <h3>Clothing</h3>
+      <ul>
+        <li>Warm jacket or fleece (5–10°C at altitude at night)</li>
+        <li>Long trousers — not shorts</li>
+        <li>Light rain jacket</li>
+        <li>Sturdy closed-toe shoes — trail runners or hiking boots</li>
+        <li>Thick socks</li>
+      </ul>
+      <h3>Gear</h3>
+      <ul>
+        <li>Gas mask / N95 respirator — rentable at Ijen entrance</li>
+        <li>Headlamp with fresh batteries</li>
+        <li>Small backpack for water, snacks, camera</li>
+      </ul>
+      <h3>Health & Safety</h3>
+      <ul>
+        <li>Water — at least 1.5 litres per person</li>
+        <li>High-energy snacks</li>
+        <li>Basic first aid (plasters, blister pads)</li>
+      </ul>
+      <div class="modal-cta">
+        <p>Questions about what to bring for your specific trip?</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%20have%20some%20questions%20about%20what%20to%20pack!" target="_blank" class="btn-primary">Ask Buana on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-food" onclick="if(event.target===this)closeModal('food')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('food')">✕</button>
+    <div class="modal-tag">Culture & Food</div>
+    <h2>Local Food in Banyuwangi</h2>
+    <div class="modal-body">
+      <h3>Must-Try Dishes</h3>
+      <ul>
+        <li><strong style="color:white">Sego Tempong</strong> — rice with mixed vegetables and spicy sambal tempong. The Banyuwangi signature dish.</li>
+        <li><strong style="color:white">Pecel Pitik</strong> — sacred Osing dish of shredded chicken, coconut, and spices.</li>
+        <li><strong style="color:white">Rujak Soto</strong> — beef bone broth poured over fruit rujak. Uniquely Banyuwangi and incredible.</li>
+        <li><strong style="color:white">Nasi Cawuk</strong> — light morning dish of rice with fresh coconut and corn.</li>
+      </ul>
+      <h3>Where to Eat</h3>
+      <ul>
+        <li>Night market near Taman Sri Tanjung — dozens of warungs serving sego tempong after dark</li>
+        <li>Morning markets for nasi cawuk (pasar pagi)</li>
+        <li>Ask Buana — he'll take you to his personal favourites</li>
+      </ul>
+      <div class="modal-cta">
+        <p>Want a local food tour of Banyuwangi?</p>
+        <a href="https://wa.me/6283894102893?text=Hi%20Buana%2C%20I%27d%20love%20a%20food%20tour%20of%20Banyuwangi!" target="_blank" class="btn-primary">Book a Food Tour</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
